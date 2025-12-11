@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Unchained Wallet</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 800px;
+        height: 600px;
+        overflow: hidden;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      For local dev this just iframes your existing web wallet.
+      You can change this URL to localhost during local testing.
+      Note: no inline scripts here because MV3 CSP blocks them.
+      The popup is destroyed when closed, so reopening always reloads this URL.
+    -->
+    <iframe src="https://uchainwebapp.vercel.app/"></iframe>
+  </body>
+</html>
+
+

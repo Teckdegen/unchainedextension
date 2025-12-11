@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Unchained Wallet",
+  "version": "0.1.0",
+  "description": "You're Identity You're Finance on Pepu L2 - Pepu's First Native wallet",
+  "permissions": [
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "Unchained Wallet",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentScript.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injectedProvider.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
+
+
